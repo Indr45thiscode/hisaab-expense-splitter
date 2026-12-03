@@ -7,9 +7,9 @@ def add_member(name, phone):
     phone = phone.strip()
 
     if name == "":
-        raise ValueError("Member name rikame chalnar nahi!")
+        raise ValueError("Member name cannot be empty.")
     if len(phone) != 10 or not phone.isdigit():
-        raise ValueError("Phone number 10 anki pahije!")
+        raise ValueError("Phone number must be 10 digits.")
 
     try:
         member_id, _ = execute(
@@ -18,13 +18,13 @@ def add_member(name, phone):
         )
         return member_id
     except mysql.connector.IntegrityError:
-        raise ValueError("Ha phone number aadhi register aahe!")
+        raise ValueError("This phone number is already registered.")
 
 
 def create_group(group_name):
     group_name = group_name.strip()
     if group_name == "":
-        raise ValueError("Group che naav rikame chalnar nahi!")
+        raise ValueError("Group name cannot be empty.")
 
     group_id, _ = execute(
         "INSERT INTO expense_groups (group_name) VALUES (%s)",
@@ -39,7 +39,7 @@ def add_member_to_group(group_id, member_id):
         (group_id, member_id)
     )
     if already:
-        raise ValueError("Ha member aadhi ya group madhe aahe!")
+        raise ValueError("Member is already in this group.")
 
     execute(
         "INSERT INTO group_members (group_id, member_id) VALUES (%s, %s)",
